@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>پنل مدیریت سایت</title><link rel="stylesheet" href="/style.css"><script type="module" src="/admin.js"></script></head>
+<body class="admin-body">
+<header class="admin-header"><div class="container"><strong>مدیریت وب‌سایت شرکت</strong><a href="/">نمایش سایت</a></div></header>
+<main>
+<section class="login-wrap" id="login-panel"><h1>ورود به پنل مدیریت</h1><p>محتوا، پروژه‌ها و درخواست‌های همکاری را مدیریت کنید.</p>
+<form id="login"><label>نام کاربری<input name="username" required autocomplete="username"></label><label>رمز عبور<input name="password" type="password" required autocomplete="current-password"></label><button class="button">ورود به پنل</button><p id="login-status" role="status"></p></form></section>
+<div class="container admin-layout" id="dashboard" hidden>
+<aside class="admin-sidebar"><nav id="tabs" aria-label="بخش‌های مدیریت"></nav><button class="logout" id="logout">خروج از حساب</button></aside>
+<section class="admin-panel"><div class="admin-topline"><h1 id="pane-title">محتوای سایت</h1><button type="button" class="button small" id="save">ذخیره و انتشار تغییرات</button></div><p class="save-status" id="state" role="status"></p><form id="editor"></form></section>
+</div>
+</main></body></html>

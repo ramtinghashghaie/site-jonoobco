@@ -1,0 +1,44 @@
+{
+  "company": "توسعه آبادگران فردا",
+  "company_en": "Tose'e Abadgaran Farda",
+  "tagline": "مهندسی دقیق. اجرای ماندگار.",
+  "tagline_en": "Precise engineering. Lasting construction.",
+  "description": "پیمانکاری صنعتی، از بررسی نیازهای فنی تا ساخت، نصب و راه‌اندازی. برای گفت‌وگو درباره پروژه و دریافت پیشنهاد با ما در ارتباط باشید.",
+  "description_en": "Industrial contracting from technical assessment through construction, installation and commissioning. Contact us to discuss your project and request a proposal.",
+  "about": "شرکت توسعه آبادگران فردا در حوزه پیمانکاری صنعتی فعالیت می‌کند. این سایت برای معرفی شرکت، ارائه اطلاعات پروژه‌ها و دریافت درخواست همکاری طراحی شده است.",
+  "about_en": "Tose'e Abadgaran Farda works in industrial contracting. Find company and project information, or get in touch to discuss working with us.",
+  "phone": "",
+  "email": "",
+  "address": "",
+  "projects": [],
+  "services": [
+    {
+      "title": "مهندسی و طراحی",
+      "title_en": "Engineering and design",
+      "description": "بررسی نیاز پروژه، طراحی فنی و برنامه‌ریزی اجرا.",
+      "description_en": "Requirements assessment, technical design and execution planning.",
+      "icon": "design"
+    },
+    {
+      "title": "ساخت و نصب صنعتی",
+      "title_en": "Industrial construction",
+      "description": "اجرای سازه‌ها و نصب تجهیزات و سامانه‌های صنعتی.",
+      "description_en": "Construction and installation of industrial structures and systems.",
+      "icon": "build"
+    },
+    {
+      "title": "تأمین تجهیزات",
+      "title_en": "Equipment supply",
+      "description": "بررسی مشخصات و تأمین تجهیزات متناسب با نیاز پروژه.",
+      "description_en": "Specification review and equipment sourcing for your project.",
+      "icon": "supply"
+    },
+    {
+      "title": "راه‌اندازی و پشتیبانی",
+      "title_en": "Commissioning and support",
+      "description": "هماهنگی مراحل راه‌اندازی، تحویل و پشتیبانی.",
+      "description_en": "Commissioning, handover and support coordination.",
+      "icon": "maintain"
+    }
+  ]
+}
