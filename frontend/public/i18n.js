@@ -129,6 +129,8 @@ export default {
     "مدیرعامل و مدیران شرکت",
     "Chief executive and leadership"
   ],
+  executiveManagement: ['مدیریت اجرایی', 'Executive management'],
+  boardOfDirectors: ['هیئت‌مدیره', 'Board of directors'],
   "projectTitle": [
     "پروژه‌های جاری و انجام‌شده",
     "Ongoing and completed projects"

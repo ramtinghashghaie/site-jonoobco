@@ -188,19 +188,50 @@ function renderLocations(item,title) {
   return `<iframe class="location-map" title="${esc(title)}" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?${params}"></iframe><a class="text-link dark" target="_blank" rel="noopener" href="${external}">${t('map')}</a>`;
 }
 
-function renderCollection(key,target=key) {
-  const items = content[key];
-  const title = groupName(key);
-  const cards = items.map(item=>{
-    const name = loc(item,'name');
-    const asset = safeAsset(item.asset);
-    const media = key==='documents' || asset.endsWith('.pdf') ? '' : picture(item.asset,name,key==='gallery');
-    const file = asset.endsWith('.pdf') ? downloads(asset) : '';
-    return `<article class="entry-card">${media}<h4>${esc(name)}</h4>
-      ${loc(item,'role')?`<small>${esc(loc(item,'role'))}</small>`:''}${description(loc(item,'detail'))}
-      ${movie(item.video,name)}${file}${key==='locations'?renderLocations(item,name):''}</article>`;
-  }).join('');
-  $('#'+target).innerHTML = `<div class="subsection-heading"><h3>${title}</h3></div>${cards?`<div class="entry-grid">${cards}</div>`:empty()}`;
+function entryCard(item,key) {
+  const name = loc(item,'name');
+  const asset = safeAsset(item.asset);
+  const media = key==='documents' || asset.endsWith('.pdf') ? '' : picture(item.asset,name,key==='gallery');
+  const file = asset.endsWith('.pdf') ? downloads(asset) : '';
+  return `<article class="entry-card">${media}<h4>${esc(name)}</h4>
+    ${loc(item,'role')?`<small>${esc(loc(item,'role'))}</small>`:''}${description(loc(item,'detail'))}
+    ${movie(item.video,name)}${file}${key==='locations'?renderLocations(item,name):''}</article>`;
+}
+
+function renderCollection(key) {
+  const cards = content[key].map(item=>entryCard(item,key)).join('');
+  $('#'+key).innerHTML = `<div class="subsection-heading"><h3>${groupName(key)}</h3></div>${cards?`<div class="entry-grid">${cards}</div>`:empty()}`;
+}
+
+function renderLeadership(company) {
+  const management = [];
+  const chairs = [];
+  const members = [];
+  for (const person of content.managers) {
+    const fa = normalize(person.role);
+    const en = normalize(person.role_en);
+    if (/^(?:رئیس|رییس) هی[ئاأ]ت ?مدیره/.test(fa) || /^(?:board chair|chair(?:man|woman|person)? of (?:the )?board)\b/.test(en)) {
+      chairs.push(person);
+    } else if (/هی[ئاأ]ت ?مدیره/.test(fa) || /\bboard\b/.test(en)) {
+      members.push(person);
+    } else {
+      management.push(person);
+    }
+  }
+
+  const cards = people=>people.map(person=>entryCard(person,'managers')).join('');
+  const branch = (label,body)=>`<section class="org-branch" aria-label="${t(label)}">
+    <p class="org-branch-label">${t(label)}</p>${body}</section>`;
+  const branches = [
+    management.length ? branch('executiveManagement',`<div class="org-leads">${cards(management)}</div>`) : '',
+    chairs.length || members.length ? branch('boardOfDirectors',
+      `${chairs.length?`<div class="org-leads">${cards(chairs)}</div>`:''}
+       ${members.length?`<div class="org-members">${cards(members)}</div>`:''}`) : ''
+  ].join('');
+  const leadership = $('#leadership');
+  leadership.innerHTML = `<div class="subsection-heading"><h3>${groupName('managers')}</h3></div>${branches?
+    `<div class="org-chart"><p class="org-root">${esc(company)}</p><div class="org-branches">${branches}</div></div>`:empty()}`;
+  observeScrollEntrance(leadership,'.org-branch .entry-card');
 }
 
 function renderProjects() {
@@ -327,7 +358,7 @@ function render() {
     <h3>${esc(loc(service,'title'))}</h3><p>${esc(loc(service,'description'))}</p>
     <a href="${route?'/contact?'+new URLSearchParams({...en&&{lang:'en'},service:service.title}):'#contact'}" data-service="${esc(service.title)}">${t('work')} <span aria-hidden="true">＋</span></a></article>`).join('') || empty();
   updateServiceArrows();
-  renderCollection('managers','leadership');
+  renderLeadership(company);
   renderCollection('industries');
   observeScrollEntrance($('#services'),'.service-icon, #industries .entry-card');
   resourceKeys.forEach(key=>renderCollection(key));
