@@ -9,10 +9,12 @@ const t = key => labels[key][Number(en)];
 const loc = (item,key) => en ? item[key+'_en'] || item[key] : item[key];
 const groupName = key => collections[key][Number(en)];
 const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const asciiDigits = value => value.replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776)).replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632));
 const safeAsset = value => /^\/api\/media\/[a-f0-9]{32}\.(png|jpg|webp|mp4|pdf)$/.test(value||'') ? value : '';
+const portfolioPhoto = value => /^\/images\/company-portfolio\/[a-z0-9-]+\.webp$/.test(value||'') ? value : '';
 const projectHref = id => '/projects?'+new URLSearchParams({...en&&{lang:'en'},project:id});
 const icon = {design:'⌑',build:'▥',supply:'⬡',maintain:'⚙'};
-const resourceKeys = ['equipment','clients','certificates','documents','gallery'];
+const resourceKeys = ['equipment','clients','certificates','testimonials','documents','gallery'];
 const activePath = location.pathname.replace(/\/$/,'') || '/';
 const route = Object.hasOwn(routes,activePath.slice(1)) ? routes[activePath.slice(1)] : '';
 const hrefFor = (id,lang=en) => {
@@ -28,18 +30,23 @@ document.documentElement.dir = en ? 'ltr' : 'rtl';
 document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t(el.dataset.i));
 document.querySelectorAll('[data-i-alt]').forEach(el=>el.alt=t(el.dataset.iAlt));
 $('#home-link').href = en ? '/?lang=en' : '/';
-function alternateLanguage() {
+function languageHref(target) {
   const params = new URLSearchParams(location.search);
-  if(en) params.delete('lang'); else params.set('lang','en');
+  if(target === 'en') params.set('lang','en'); else params.delete('lang');
   return activePath+(params.size?'?'+params:'')+location.hash;
 }
-$('#language').href = alternateLanguage();
-$('#language').textContent = en ? 'فارسی' : 'EN';
-$('#language').hreflang = $('#language').lang = en ? 'fa' : 'en';
-$('#language').onclick = event=>{
-  event.preventDefault();
-  location.href=alternateLanguage();
-};
+const languageSwitch = $('.language-switch');
+languageSwitch.setAttribute('aria-label',en ? 'Site language' : 'زبان سایت');
+const languageLinks = languageSwitch.querySelectorAll('a');
+languageLinks.forEach(link=>{
+  if(link.hreflang === document.documentElement.lang) link.setAttribute('aria-current','true');
+  else link.removeAttribute('aria-current');
+});
+function updateLanguageLinks() {
+  languageLinks.forEach(link=>link.href=languageHref(link.hreflang));
+}
+updateLanguageLinks();
+window.addEventListener('hashchange',updateLanguageLinks);
 $('#open-search').setAttribute('aria-label',t('search'));
 $('.menu-toggle').setAttribute('aria-label',t('menu'));
 $('#year').textContent = new Intl.DateTimeFormat(language,{year:'numeric'}).format(new Date());
@@ -70,6 +77,83 @@ function configurePage() {
 }
 configurePage();
 
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let nextEntranceAt = 0;
+const scrollEntrance = 'IntersectionObserver' in window && new IntersectionObserver((entries,observer)=>{
+  const now = performance.now();
+  for (const {target,isIntersecting} of entries) {
+    if (!isIntersecting) continue;
+    observer.unobserve(target);
+    if (reducedMotion.matches || !target.isConnected) continue;
+    const delay = Math.max(0,nextEntranceAt-now);
+    nextEntranceAt = now+delay+75;
+    target.animate(
+      [{opacity:0,translate:'0 16px'},{opacity:1,translate:'0 0'}],
+      {duration:420,delay,easing:'ease-out',fill:'backwards'}
+    );
+  }
+},{threshold:.12});
+
+function observeScrollEntrance(root,selector) {
+  if (!scrollEntrance || reducedMotion.matches) return;
+  root.querySelectorAll(selector).forEach(element=>scrollEntrance.observe(element));
+}
+observeScrollEntrance(document,'.capabilities-strip i, .standards-grid article > span, .solar-facts > div');
+
+const serviceRow = $('#services-grid');
+const serviceArrows = [...document.querySelectorAll('.service-arrow')];
+const rtlServices = document.documentElement.dir === 'rtl';
+function updateServiceArrows() {
+  const viewport = serviceRow.getBoundingClientRect();
+  const first = serviceRow.firstElementChild?.getBoundingClientRect();
+  const last = serviceRow.lastElementChild?.getBoundingClientRect();
+  const overflow = serviceRow.scrollWidth > serviceRow.clientWidth + 2;
+  for (const arrow of serviceArrows) arrow.hidden = !overflow;
+  if (!overflow || !first || !last) return;
+  serviceArrows[0].disabled = rtlServices ? first.right <= viewport.right + 2 : first.left >= viewport.left - 2;
+  serviceArrows[1].disabled = rtlServices ? last.left >= viewport.left - 2 : last.right <= viewport.right + 2;
+}
+serviceArrows.forEach((arrow,index)=>{
+  arrow.setAttribute('aria-label',t(index ? 'nextService' : 'previousService'));
+  arrow.onclick = ()=>{
+    const step = serviceRow.firstElementChild?.getBoundingClientRect().width ?? 0;
+    const direction = (index ? 1 : -1) * (rtlServices ? -1 : 1);
+    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+    serviceRow.scrollBy({left:step*direction,behavior});
+  };
+});
+serviceRow.addEventListener('scroll',updateServiceArrows,{passive:true});
+new ResizeObserver(updateServiceArrows).observe(serviceRow);
+
+function renderSolarPhotos() {
+  const photos = (content.solar ?? []).flatMap(photo=>{
+    const asset = safeAsset(photo.asset) || (/^\/images\/solar-iran-[a-z0-9-]+\.webp$/.test(photo.asset) ? photo.asset : '');
+    if (!asset) return [];
+    return [`<figure><img src="${asset}" loading="lazy" alt=""><figcaption>${esc(loc(photo,'name'))}</figcaption></figure>`];
+  });
+  $('#solar-gallery').hidden = $('.solar-gallery-heading').hidden = !photos.length;
+  const track = $('.solar-track');
+  if (!photos.length) {
+    track.replaceChildren();
+    return;
+  }
+  const slides = document.createElement('div');
+  slides.className = 'solar-slides';
+  slides.innerHTML = photos.join('');
+  const originals = [...slides.children];
+  // Each half of the loop must span the viewport even with only one photo.
+  while (slides.children.length<4) {
+    for (const original of originals) {
+      const repeat = original.cloneNode(true);
+      repeat.setAttribute('aria-hidden','true');
+      slides.append(repeat);
+    }
+  }
+  const copy = slides.cloneNode(true);
+  copy.setAttribute('aria-hidden','true');
+  track.replaceChildren(slides,copy);
+}
+
 function empty(message='empty') {
   return `<p class="section-empty">${t(message)}</p>`;
 }
@@ -83,8 +167,8 @@ function downloads(file,label=t('download')) {
   return url ? `<a class="secondary-button download-link" download href="${url}">${label} <span aria-hidden="true">↓</span></a>` : '';
 }
 
-function picture(file,title) {
-  const url = safeAsset(file);
+function picture(file,title,bundled=false) {
+  const url = safeAsset(file) || (bundled ? portfolioPhoto(file) : '');
   if (!url || !/\.(jpg|png|webp)$/.test(url)) return '';
   return `<button type="button" class="media-thumb" data-picture="${url}"><img src="${url}" loading="lazy" alt="${esc(title)}"></button>`;
 }
@@ -110,7 +194,7 @@ function renderCollection(key,target=key) {
   const cards = items.map(item=>{
     const name = loc(item,'name');
     const asset = safeAsset(item.asset);
-    const media = key==='documents' || asset.endsWith('.pdf') ? '' : picture(asset,name);
+    const media = key==='documents' || asset.endsWith('.pdf') ? '' : picture(item.asset,name,key==='gallery');
     const file = asset.endsWith('.pdf') ? downloads(asset) : '';
     return `<article class="entry-card">${media}<h4>${esc(name)}</h4>
       ${loc(item,'role')?`<small>${esc(loc(item,'role'))}</small>`:''}${description(loc(item,'detail'))}
@@ -120,19 +204,31 @@ function renderCollection(key,target=key) {
 }
 
 function renderProjects() {
+  $('#portfolio-note').hidden = !content.projects.some(project=>project.id.startsWith('resume-'));
   const phase = $('#phase-filter').value;
   const category = $('#category-filter').value;
   const projects = content.projects.filter(project=>
     (!phase || project.phase===phase) && (!category || project.category===category));
-  $('#projects-grid').innerHTML = projects.map(project=>{
+  const grid = $('#projects-grid');
+  if (scrollEntrance) grid.querySelectorAll('.project-card').forEach(card=>scrollEntrance.unobserve(card));
+  grid.innerHTML = projects.map(project=>{
     const title = loc(project,'title');
     const cover = safeAsset(project.photos[0]);
-    const artwork = cover ? `<img src="${cover}" alt="${esc(title)}" loading="lazy">` :
+    const examples = {
+      'آب و فاضلاب':['03','01','02'],
+      'نفت و گاز':['10','11','07'],
+      'آبیاری و زهکشی':['05','04','06'],
+      'سازه‌های آبی':['09','08','12']
+    }[project.category];
+    const sample = !cover && /^resume-\d+$/.test(project.id) && examples
+      ? '/images/company-portfolio/p09-'+examples[Number(project.id.slice(7)) % examples.length]+'.webp' : '';
+    const artwork = cover || sample ? `<img src="${cover || sample}" alt="${esc(sample?t('sampleProjectPhoto'):title)}" loading="lazy">` :
       '<div class="project-placeholder" aria-hidden="true">▥</div>';
     return `<a href="${esc(projectHref(project.id))}" class="project-card" data-project="${esc(project.id)}">
       <div class="project-image">${artwork}<span class="project-status">${t(project.phase)}</span><span class="project-plus" aria-hidden="true">＋</span></div>
       <div class="project-copy"><small>${esc(loc(project,'category'))}</small><h3>${esc(title)}</h3><span>${esc(loc(project,'location'))}</span></div></a>`;
   }).join('') || empty(content.projects.length?'noProjects':'empty');
+  observeScrollEntrance(grid,'.project-card');
 }
 
 function showProject(id) {
@@ -156,12 +252,16 @@ function renderContact() {
     `<option value="${esc(service.title)}">${esc(loc(service,'title'))}</option>`).join('');
   const selected = new URLSearchParams(location.search).get('service');
   if(content.services.some(item=>item.title===selected)) $('#service-select').value=selected;
-  const phone = content.phone.replace(/[^+\d]/g,'');
+  const phones = content.phone.split(/[,،;؛\n]+/).map(value=>value.trim()).filter(Boolean).map(value=>({
+    value, number:asciiDigits(value).replace(/[^+\d]/g,'')
+  }));
   const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(content.email) ? content.email : '';
-  const details = [['phone',content.phone,phone&&'tel:'+phone],['email',content.email,email&&'mailto:'+email],['address',loc(content,'address'),'']];
+  const details = [...phones.map(({value,number})=>['phone',value,number&&'tel:'+number]),
+    ['email',content.email,email&&'mailto:'+email],['address',loc(content,'address'),''],['postalCode',content.postal_code,'']];
   $('#contact-details').innerHTML = details.filter(([,value])=>value).map(([key,value,url])=>
     `<div><small>${t(key)}</small>${url?`<a href="${esc(url)}"><bdi>${esc(value)}</bdi></a>`:`<b>${esc(value)}</b>`}</div>`).join('');
-  $('#contact-actions').innerHTML = (phone ? `<a class="secondary-button download-link" href="tel:${phone}">${t('call')}</a>` : '')+
+  const primaryPhone = phones[0]?.number;
+  $('#contact-actions').innerHTML = (primaryPhone ? `<a class="secondary-button download-link" href="tel:${esc(primaryPhone)}">${t('call')}</a>` : '')+
     (content.whatsapp?`<a class="secondary-button download-link" href="https://wa.me/${content.whatsapp.replace(/^\+/,'')}" target="_blank" rel="noopener">${t('whatsapp')}</a>`:'');
   renderCollection('locations');
 }
@@ -205,7 +305,7 @@ function render() {
   document.title = (route?title+' | ':'')+company+(route?'':' | '+title);
   $('meta[name="description"]').content = loc(content,'description');
   document.querySelectorAll('[data-company]').forEach(el=>el.textContent=company);
-  const logo = safeAsset(content.logo);
+  const logo = content.logo === '/images/company-logo.svg' ? content.logo : safeAsset(content.logo);
   if (logo) document.querySelectorAll('.brand-mark').forEach(el=>{
     el.classList.add('custom-logo');
     el.innerHTML = `<img src="${logo}" alt="">`;
@@ -213,20 +313,30 @@ function render() {
   $('#hero-description').textContent = loc(content,'description');
   $('#hero-tagline').textContent = loc(content,'tagline');
   $('#footer-tagline').textContent = loc(content,'tagline');
+  const identifiers = $('#company-identifiers');
+  const companyIds = [['registrationNumber',content.registration_number],['nationalId',content.national_id]];
+  identifiers.innerHTML = companyIds.filter(([,value])=>value).map(([label,value])=>{
+    const digits = en ? value : value.replace(/[0-9]/g,digit=>'۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
+    return `<li>${t(label)} <bdi>${esc(digits)}</bdi></li>`;
+  }).join('');
+  identifiers.hidden = !identifiers.children.length;
   $('#about-text').textContent = loc(content,'about');
   for (const field of ['history','hse','quality']) $('#'+field+'-text').textContent = loc(content,field)||t('empty');
   $('#services-grid').innerHTML = content.services.map(service=>
-    `<article class="service-card"><div class="service-icon" aria-hidden="true">${icon[service.icon]}</div>
+    `<article class="service-card" data-icon="${esc(service.icon)}"><div class="service-visual" aria-hidden="true"><span class="service-icon">${icon[service.icon]}</span></div>
     <h3>${esc(loc(service,'title'))}</h3><p>${esc(loc(service,'description'))}</p>
     <a href="${route?'/contact?'+new URLSearchParams({...en&&{lang:'en'},service:service.title}):'#contact'}" data-service="${esc(service.title)}">${t('work')} <span aria-hidden="true">＋</span></a></article>`).join('') || empty();
+  updateServiceArrows();
   renderCollection('managers','leadership');
   renderCollection('industries');
+  observeScrollEntrance($('#services'),'.service-icon, #industries .entry-card');
   resourceKeys.forEach(key=>renderCollection(key));
   $('#resource-links').innerHTML = resourceKeys.map(key=>`<a href="${hrefFor(key)}">${groupName(key)}</a>`).join('');
   const categories = new Map(content.projects.map(project=>[project.category,loc(project,'category')]));
   $('#category-filter').innerHTML = `<option value="">${t('allIndustries')}</option>`+[...categories].map(([value,label])=>
     `<option value="${esc(value)}">${esc(label)}</option>`).join('');
   renderProjects();
+  renderSolarPhotos();
   renderContact();
   buildSearch();
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
@@ -253,7 +363,7 @@ $('#contact-form').onsubmit = async event=>{
   const button = form.querySelector('button');
   const status = $('#contact-status');
   const payload = Object.fromEntries(new FormData(form));
-  payload.phone = payload.phone.replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776)).replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632));
+  payload.phone = asciiDigits(payload.phone);
   payload.name = payload.name.trim();
   payload.message = payload.message.trim();
   button.disabled = true;

@@ -53,13 +53,19 @@ function uploadControl(item, key, label, types, multiple=false) {
 function renderProfile() {
   return Object.entries(profile).map(([key,[title,length]]) =>
     pair(data,key,title,length,['company','tagline','description','about'].includes(key))).join('')+
-    `<div class="form-row">${field('phone','تلفن',data.phone,100)}
+    `<div class="form-row">${field('phone','تلفن (شماره‌ها را با ویرگول جدا کنید)',data.phone,100)}
+    ${field('postal_code','کد پستی (۱۰ رقم انگلیسی)',data.postal_code,10,{english:true})}
     ${field('whatsapp','شماره واتساپ با کد کشور (مثلاً 989…)',data.whatsapp,16)}</div>
     ${field('email','ایمیل',data.email,200,{english:true})}
+    <div class="form-row">${field('registration_number','شماره ثبت (ارقام انگلیسی)',data.registration_number,20,{english:true})}
+    ${field('national_id','شناسه ملی (۱۱ رقم انگلیسی)',data.national_id,11,{english:true})}</div>
     ${uploadControl(data,'logo','لوگوی رسمی شرکت',image)}`;
 }
 
 function itemEditor(item) {
+  if (active === 'solar') {
+    return pair(item,'name','عنوان عکس',200,true)+uploadControl(item,'asset','عکس نیروگاه',image);
+  }
   if (active === 'services') {
     return pair(item,'title','عنوان خدمت',100,true)+pair(item,'description','شرح خدمت',1000,true)+
       selection('icon','نماد',item.icon,{design:'طراحی',build:'ساخت',supply:'تأمین',maintain:'پشتیبانی'});
@@ -74,6 +80,8 @@ function itemEditor(item) {
   }
   let html = pair(item,'name','عنوان یا نام',200,true)+pair(item,'detail','توضیحات',3000);
   if (active === 'managers') html += pair(item,'role','سمت (مدیرعامل را در ردیف اول بگذارید)',150);
+  if (active === 'certificates') html += pair(item,'role','صادرکننده',150);
+  if (active === 'testimonials') return html;
   if (active === 'locations') {
     return html+`<div class="form-row"><label>عرض جغرافیایی<input name="lat" type="number" step="any" min="-90" max="90" value="${esc(item.lat)}" dir="ltr"></label>
       <label>طول جغرافیایی<input name="lon" type="number" step="any" min="-180" max="180" value="${esc(item.lon)}" dir="ltr"></label></div>`;
@@ -93,10 +101,11 @@ function renderEditor() {
   editor.innerHTML = `<p class="editor-hint">محتوای هر ردیف را به فارسی و انگلیسی وارد کنید. تغییرات با دکمه ذخیره در سایت نمایش داده می‌شوند.</p>`+
     items.map((item,index)=>`<fieldset class="editor-item" data-index="${index}"><legend>${esc(item.title||item.name||'ردیف تازه')}</legend>
       ${itemEditor(item)}<button type="button" class="remove-button" data-remove="${index}">حذف ردیف</button></fieldset>`).join('')+
-    `<button type="button" class="secondary-button" id="add-item" ${items.length>=limits[active]?'disabled':''}>افزودن ردیف ＋</button>`;
+    `<button type="button" class="secondary-button" id="add-item" ${items.length>=limits[active]?'disabled':''}>${active==='solar'?'افزودن عکس':'افزودن ردیف'} ＋</button>`;
 }
 
 function newItem() {
+  if (active === 'solar') return {name:'',name_en:'',asset:''};
   if (active === 'services') return {title:'',description:'',icon:'build'};
   if (active === 'projects') return {id:crypto.randomUUID(),title:'',category:'',location:'',description:'',phase:'ongoing',photos:[],videos:[],endorsement:''};
   return {name:'',detail:'',asset:'',video:''};
@@ -195,6 +204,11 @@ editor.addEventListener('change',async event=>{
 
 $('#save').onclick = async ()=>{
   if (uploading || saving || !editor.reportValidity()) return;
+  if (data.solar.some(photo=>!photo.asset || !photo.name.trim())) {
+    switchTab('solar');
+    $('#state').textContent='برای هر ردیف نوار خورشیدی یک عکس و عنوان فارسی وارد کنید.';
+    return;
+  }
   saving=true;
   $('#save').disabled=true;
   editor.inert=true;

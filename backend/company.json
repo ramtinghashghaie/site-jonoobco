@@ -1,43 +1,1019 @@
 {
   "company": "توسعه آبادگران فردا",
   "company_en": "Tose'e Abadgaran Farda",
-  "tagline": "مهندسی دقیق. اجرای ماندگار.",
-  "tagline_en": "Precise engineering. Lasting construction.",
-  "description": "پیمانکاری صنعتی، از بررسی نیازهای فنی تا ساخت، نصب و راه‌اندازی. برای گفت‌وگو درباره پروژه و دریافت پیشنهاد با ما در ارتباط باشید.",
-  "description_en": "Industrial contracting from technical assessment through construction, installation and commissioning. Contact us to discuss your project and request a proposal.",
-  "about": "شرکت توسعه آبادگران فردا در حوزه پیمانکاری صنعتی فعالیت می‌کند. این سایت برای معرفی شرکت، ارائه اطلاعات پروژه‌ها و دریافت درخواست همکاری طراحی شده است.",
-  "about_en": "Tose'e Abadgaran Farda works in industrial contracting. Find company and project information, or get in touch to discuss working with us.",
-  "phone": "",
+  "tagline": "پیمانکار پروژه‌های عمرانی و صنعتی",
+  "tagline_en": "Civil and industrial contractor",
+  "description": "در حوزه‌های آب و فاضلاب، نفت و گاز، پتروشیمی، برق و تأسیسات فعالیت می‌کنیم. بسته به قرارداد، طراحی، خرید تجهیزات، ساخت، نصب و راه‌اندازی را به عهده می‌گیریم.",
+  "description_en": "We work on water, wastewater, oil and gas, petrochemical, power and building services projects. Depending on the contract, we handle design, equipment procurement, construction, installation and commissioning.",
+  "about": "توسعه آبادگران فردا (سهامی خاص) پروژه‌های عمرانی و صنعتی را در خشکی و دریا اجرا می‌کند. قراردادهای شرکت شامل اجرا (C)، تأمین و اجرا (PC) و مهندسی، تأمین و اجرا (EPC) است. در کارنامه شرکت، اجرای خطوط انتقال آب، نفت، گاز و پتروشیمی، شبکه‌های آبیاری و زهکشی، مخازن، ایستگاه‌های پمپاژ و تأسیسات مکانیکی و برقی دیده می‌شود.",
+  "about_en": "Tose’e Abadgaran Farda is a private joint-stock company that undertakes onshore and offshore civil and industrial projects. Its contracts cover construction (C), procurement and construction (PC), and engineering, procurement and construction (EPC). Past work includes water, oil, gas and petrochemical pipelines, irrigation and drainage networks, reservoirs, pumping stations, and mechanical and electrical installations.",
+  "phone": "021-22053825, 021-22057502",
   "email": "",
-  "address": "",
-  "projects": [],
+  "address": "تهران، امانیه، خیابان ولیعصر، خیابان خرسند، پلاک ۸۴، طبقهٔ ۲، واحد ۲۰۳",
+  "address_en": "Unit 203, 2nd Floor, No. 84, Khorsand Street, Valiasr Avenue, Amaniyeh, Tehran",
+  "postal_code": "1966846485",
+  "registration_number": "192014",
+  "national_id": "10102339728",
+  "logo": "/images/company-logo.svg",
+  "locations": [
+    {
+      "name": "دفتر تهران",
+      "name_en": "Tehran office",
+      "detail": "نشانگر، موقعیت تقریبی خیابان خرسند را نشان می‌دهد.",
+      "detail_en": "The marker shows the approximate location on Khorsand Street.",
+      "lat": 35.7833794,
+      "lon": 51.417269
+    }
+  ],
+  "history": "شرکت در ۲۷ شهریور ۱۳۸۱ ثبت شد و همان سال فعالیتش را در حوزه راه، ساختمان و عمران آغاز کرد. لرستان، اهواز، تهران و کرج از محل‌های اجرای پروژه‌های شرکت هستند.",
+  "history_en": "The company was registered on 27 Shahrivar 1381 (Solar Hijri) and began road, building and civil works that year. It has worked in Lorestan, Ahvaz, Tehran and Karaj.",
+  "hse": "خط‌مشی شرکت بر ایمنی محیط کار، رضایت کارکنان و کاهش حوادث شغلی تأکید دارد. شرکت ریسک‌های ایمنی، بهداشت حرفه‌ای و محیط‌زیست را پایش می‌کند تا اثر عملیات بر کارکنان و محیط‌زیست کاهش یابد. این خط‌مشی به استانداردهای ISO 14001 و ISO 45001 ارجاع می‌دهد.",
+  "hse_en": "The company’s policy calls for a safe workplace, staff satisfaction and fewer workplace accidents. It calls for monitoring health, safety and environmental risks to reduce the impact of site work on staff and the environment. The policy references ISO 14001 and ISO 45001.",
+  "quality": "در خط‌مشی کیفیت شرکت، رعایت مفاد قرارداد، تحویل به‌موقع و رسیدگی به نیازهای کارفرما اولویت دارد. این خط‌مشی بر پایش اهداف، مدیریت ریسک، بازنگری دوره‌ای، بهبود ارتباطات و استفاده از نیروی متخصص تأکید دارد و به ISO 9001 ارجاع می‌دهد.",
+  "quality_en": "The quality policy prioritizes meeting contract terms, delivering on time and responding to client needs. It calls for tracking objectives, managing risk, reviewing the policy regularly, improving communication and employing qualified staff. It references ISO 9001.",
+  "projects": [
+    {
+      "id": "resume-01",
+      "title": "عملیات تکمیلی آبرسانی شهر ازنا",
+      "title_en": "Completion works for Azna’s water supply",
+      "category": "آب و فاضلاب",
+      "category_en": "Water and wastewater",
+      "location": "لرستان",
+      "location_en": "Lorestan",
+      "employer": "شرکت آب منطقه‌ای لرستان",
+      "employer_en": "Lorestan Regional Water Company",
+      "phase": "ongoing",
+      "description": "",
+      "description_en": ""
+    },
+    {
+      "id": "resume-02",
+      "title": "خط انتقال پساب واحدهای نمک‌زدایی مارون ۱، ۴ و ۶",
+      "title_en": "Effluent pipeline for Marun desalting units 1, 4 and 6",
+      "category": "نفت و گاز",
+      "category_en": "Oil and gas",
+      "location": "اهواز",
+      "location_en": "Ahvaz",
+      "employer": "شرکت مناطق نفت‌خیز جنوب",
+      "employer_en": "National Iranian South Oil Company",
+      "phase": "ongoing",
+      "description": "",
+      "description_en": "",
+      "scope": "خرید لوله‌های فلزی خط انتقال پساب، اجرای پوشش FBE روی لوله‌ها و نصب آن‌ها.",
+      "scope_en": "The work included buying steel pipes for the effluent line, applying a fusion-bonded epoxy (FBE) coating and installing the pipes."
+    },
+    {
+      "id": "resume-03",
+      "title": "شبکه آبیاری اراضی پایاب سد حوضیان",
+      "title_en": "Irrigation network downstream of Houzian Dam",
+      "category": "آبیاری و زهکشی",
+      "category_en": "Irrigation and drainage",
+      "location": "لرستان",
+      "location_en": "Lorestan",
+      "employer": "جهاد کشاورزی لرستان",
+      "employer_en": "Lorestan Agricultural Jihad Organization",
+      "phase": "completed",
+      "description": "",
+      "description_en": ""
+    },
+    {
+      "id": "resume-04",
+      "title": "آبرسانی مجتمع روستای کورشوراب",
+      "title_en": "Water supply for the Kurshurab rural complex",
+      "category": "آب و فاضلاب",
+      "category_en": "Water and wastewater",
+      "location": "لرستان",
+      "location_en": "Lorestan",
+      "employer": "آب و فاضلاب لرستان",
+      "employer_en": "Lorestan Water and Wastewater Company",
+      "phase": "completed",
+      "description": "",
+      "description_en": ""
+    },
+    {
+      "id": "resume-05",
+      "title": "آبیاری و زهکشی اراضی پایاب سد ایوشان",
+      "title_en": "Irrigation and drainage downstream of Eyvashan Dam",
+      "category": "آبیاری و زهکشی",
+      "category_en": "Irrigation and drainage",
+      "location": "لرستان",
+      "location_en": "Lorestan",
+      "employer": "جهاد کشاورزی لرستان",
+      "employer_en": "Lorestan Agricultural Jihad Organization",
+      "phase": "completed",
+      "description": "",
+      "description_en": ""
+    },
+    {
+      "id": "resume-06",
+      "title": "ساماندهی رودخانه جاجرود لواسان",
+      "title_en": "River improvement works on the Jajrud in Lavasan",
+      "category": "سازه‌های آبی",
+      "category_en": "Hydraulic structures",
+      "location": "لواسان، تهران",
+      "location_en": "Lavasan, Tehran",
+      "employer": "شهرداری تهران",
+      "employer_en": "Tehran Municipality",
+      "phase": "completed",
+      "description": "",
+      "description_en": ""
+    },
+    {
+      "id": "resume-07",
+      "title": "شبکه آبیاری و زهکشی اراضی جایدر",
+      "title_en": "Jaydar irrigation and drainage network",
+      "category": "آبیاری و زهکشی",
+      "category_en": "Irrigation and drainage",
+      "location": "لرستان",
+      "location_en": "Lorestan",
+      "employer": "شرکت آب منطقه‌ای لرستان",
+      "employer_en": "Lorestan Regional Water Company",
+      "phase": "completed",
+      "description": "",
+      "description_en": ""
+    },
+    {
+      "id": "resume-08",
+      "title": "خط انتقال و مخزن کوی علی‌آباد",
+      "title_en": "Transmission line and reservoir in Kuy-e Aliabad",
+      "category": "آب و فاضلاب",
+      "category_en": "Water and wastewater",
+      "location": "لرستان",
+      "location_en": "Lorestan",
+      "employer": "آب و فاضلاب لرستان",
+      "employer_en": "Lorestan Water and Wastewater Company",
+      "phase": "completed",
+      "description": "",
+      "description_en": "",
+      "scope": "احداث خط انتقال و ساخت و تجهیز مخزن ۱٬۰۰۰ مترمکعبی.",
+      "scope_en": "The work included building the transmission line and constructing and equipping a 1,000 m³ reservoir."
+    },
+    {
+      "id": "resume-10",
+      "title": "خط انتقال گاز ۱۲ اینچ پلدختر–دره‌شهر",
+      "title_en": "12-inch Poldokhtar–Darreh Shahr gas transmission line",
+      "category": "نفت و گاز",
+      "category_en": "Oil and gas",
+      "location": "لرستان",
+      "location_en": "Lorestan",
+      "employer": "شرکت گاز لرستان",
+      "employer_en": "Lorestan Gas Company",
+      "phase": "completed",
+      "description": "",
+      "description_en": ""
+    },
+    {
+      "id": "resume-11",
+      "title": "احداث خط تغذیه شهر معمولان",
+      "title_en": "Construction of the Mamulan gas feeder line",
+      "category": "نفت و گاز",
+      "category_en": "Oil and gas",
+      "location": "معمولان، لرستان",
+      "location_en": "Mamulan, Lorestan",
+      "employer": "شرکت گاز لرستان",
+      "employer_en": "Lorestan Gas Company",
+      "phase": "completed",
+      "description": "",
+      "description_en": ""
+    },
+    {
+      "id": "resume-12",
+      "title": "اجرای خط نیمه‌اصلی فاضلاب کرج",
+      "title_en": "Construction of the Karaj secondary sewer main",
+      "category": "آب و فاضلاب",
+      "category_en": "Water and wastewater",
+      "location": "کرج",
+      "location_en": "Karaj",
+      "employer": "آب و فاضلاب کرج",
+      "employer_en": "Karaj Water and Wastewater Company",
+      "phase": "completed",
+      "description": "",
+      "description_en": ""
+    },
+    {
+      "id": "resume-13",
+      "title": "اجرای تأسیسات شهید درگاهی",
+      "title_en": "Construction works for Shahid Dargahi facilities",
+      "category": "آب و فاضلاب",
+      "category_en": "Water and wastewater",
+      "location": "تهران",
+      "location_en": "Tehran",
+      "employer": "آب و فاضلاب",
+      "employer_en": "Water and Wastewater Authority",
+      "phase": "completed",
+      "description": "",
+      "description_en": ""
+    },
+    {
+      "id": "resume-14",
+      "title": "طرح پمپاژ آب به اراضی چم مهر",
+      "title_en": "Water pumping scheme for Cham Mehr farmland",
+      "category": "آبیاری و زهکشی",
+      "category_en": "Irrigation and drainage",
+      "location": "لرستان",
+      "location_en": "Lorestan",
+      "employer": "آب منطقه‌ای",
+      "employer_en": "Regional Water Authority",
+      "phase": "completed",
+      "description": "",
+      "description_en": ""
+    },
+    {
+      "id": "resume-15",
+      "title": "اجرای پروژه‌های مخازن کرج",
+      "title_en": "Reservoir works in Karaj",
+      "category": "آب و فاضلاب",
+      "category_en": "Water and wastewater",
+      "location": "کرج",
+      "location_en": "Karaj",
+      "employer": "آب و فاضلاب",
+      "employer_en": "Water and Wastewater Authority",
+      "phase": "completed",
+      "description": "",
+      "description_en": ""
+    },
+    {
+      "id": "resume-16",
+      "title": "اجرای عملیات لوله‌گذاری",
+      "title_en": "Pipe installation works in Lorestan",
+      "category": "آب و فاضلاب",
+      "category_en": "Water and wastewater",
+      "location": "لرستان",
+      "location_en": "Lorestan",
+      "employer": "آب و فاضلاب",
+      "employer_en": "Water and Wastewater Authority",
+      "phase": "completed",
+      "description": "",
+      "description_en": ""
+    },
+    {
+      "id": "resume-17",
+      "title": "اصلاح و بهسازی آب شرب کونانی",
+      "title_en": "Rehabilitation of Kunani’s drinking-water supply",
+      "category": "آب و فاضلاب",
+      "category_en": "Water and wastewater",
+      "location": "لرستان",
+      "location_en": "Lorestan",
+      "employer": "آب و فاضلاب",
+      "employer_en": "Water and Wastewater Authority",
+      "phase": "completed",
+      "description": "",
+      "description_en": ""
+    },
+    {
+      "id": "resume-18",
+      "title": "جمع‌آوری فاضلاب پلدختر",
+      "title_en": "Poldokhtar sewer collection works",
+      "category": "آب و فاضلاب",
+      "category_en": "Water and wastewater",
+      "location": "پلدختر، لرستان",
+      "location_en": "Poldokhtar, Lorestan",
+      "employer": "آب و فاضلاب",
+      "employer_en": "Water and Wastewater Authority",
+      "phase": "completed",
+      "description": "",
+      "description_en": ""
+    },
+    {
+      "id": "resume-19",
+      "title": "اجرای خط انتقال شبکه آب",
+      "title_en": "Construction of a water transmission line",
+      "category": "آب و فاضلاب",
+      "category_en": "Water and wastewater",
+      "location": "لرستان",
+      "location_en": "Lorestan",
+      "employer": "آب و فاضلاب",
+      "employer_en": "Water and Wastewater Authority",
+      "phase": "completed",
+      "description": "",
+      "description_en": ""
+    },
+    {
+      "id": "resume-20",
+      "title": "سد انحرافی و کانال انتقال آب مروک",
+      "title_en": "Maruk diversion dam and water conveyance canal",
+      "category": "سازه‌های آبی",
+      "category_en": "Hydraulic structures",
+      "location": "دورود",
+      "location_en": "Dorud",
+      "employer": "آب منطقه‌ای",
+      "employer_en": "Regional Water Authority",
+      "phase": "completed",
+      "description": "",
+      "description_en": ""
+    },
+    {
+      "id": "resume-21",
+      "title": "احداث مخزن ۵٬۰۰۰ مترمکعبی خرم‌آباد",
+      "title_en": "Construction of a 5,000 m³ reservoir in Khorramabad",
+      "category": "آب و فاضلاب",
+      "category_en": "Water and wastewater",
+      "location": "خرم‌آباد",
+      "location_en": "Khorramabad",
+      "employer": "آب و فاضلاب لرستان",
+      "employer_en": "Lorestan Water and Wastewater Company",
+      "phase": "completed",
+      "description": "",
+      "description_en": ""
+    }
+  ],
+  "managers": [
+    {
+      "name": "داریوش مسلمی",
+      "name_en": "Dariush Moslemi",
+      "detail": "کارشناسی مکانیک.",
+      "detail_en": "Bachelor’s degree in Mechanical Engineering.",
+      "role": "مدیرعامل",
+      "role_en": "Chief Executive Officer"
+    },
+    {
+      "name": "حمید مسلمی",
+      "name_en": "Hamid Moslemi",
+      "detail": "کارشناسی عمران.",
+      "detail_en": "Bachelor’s degree in Civil Engineering.",
+      "role": "رئیس هیئت‌مدیره",
+      "role_en": "Chair of the Board"
+    },
+    {
+      "name": "صمد آسیابی",
+      "name_en": "Samad Asiyabi",
+      "detail": "کارشناسی عمران.",
+      "detail_en": "Bachelor’s degree in Civil Engineering.",
+      "role": "عضو هیئت‌مدیره",
+      "role_en": "Board member"
+    },
+    {
+      "name": "رضا چلوس حقی",
+      "name_en": "Reza Chalous Haghi",
+      "detail": "کارشناسی معدن.",
+      "detail_en": "Bachelor’s degree in Mining Engineering.",
+      "role": "عضو هیئت‌مدیره",
+      "role_en": "Board member"
+    },
+    {
+      "name": "محمدرضا یزدی",
+      "name_en": "Mohammadreza Yazdi",
+      "detail": "کارشناسی برق.",
+      "detail_en": "Bachelor’s degree in Electrical Engineering.",
+      "role": "عضو هیئت‌مدیره",
+      "role_en": "Board member"
+    },
+    {
+      "name": "محمدحسن بایندر",
+      "name_en": "Mohammadhasan Bayandor",
+      "detail": "کارشناسی عمران.",
+      "detail_en": "Bachelor’s degree in Civil Engineering.",
+      "role": "عضو هیئت‌مدیره",
+      "role_en": "Board member"
+    },
+    {
+      "name": "مرتضی محقق",
+      "name_en": "Morteza Mohaghegh",
+      "detail": "کارشناسی صنعتی.",
+      "detail_en": "Bachelor’s degree in Industrial Engineering.",
+      "role": "عضو هیئت‌مدیره",
+      "role_en": "Board member"
+    }
+  ],
+  "industries": [
+    {
+      "name": "آب، فاضلاب و آبیاری",
+      "name_en": "Water, wastewater and irrigation",
+      "detail": "اجرای خطوط انتقال آب، شبکه‌های آبیاری و زهکشی، ایستگاه‌های پمپاژ، مخازن و تصفیه‌خانه‌ها.",
+      "detail_en": "Water transmission lines, irrigation and drainage networks, pumping stations, reservoirs and treatment plants."
+    },
+    {
+      "name": "نفت، گاز و پتروشیمی",
+      "name_en": "Oil, gas and petrochemicals",
+      "detail": "اجرای خطوط شهری و بین‌شهری و تأسیسات مرتبط، از جمله خطوط انتقال و ایستگاه‌های پمپاژ.",
+      "detail_en": "Urban and intercity pipelines and related facilities, including transmission lines and pumping stations."
+    },
+    {
+      "name": "صنعت، تأسیسات و تجهیزات",
+      "name_en": "Industry, facilities and equipment",
+      "detail": "تأمین و نصب تجهیزات، اجرای تأسیسات مکانیکی و برقی و سامانه‌های برودتی و حرارتی.",
+      "detail_en": "Equipment supply and installation, mechanical and electrical works, and heating and cooling systems."
+    },
+    {
+      "name": "برق",
+      "name_en": "Power",
+      "detail": "خدمات پیمانکاری و اجرای تأسیسات برقی.",
+      "detail_en": "Contracting services and electrical installations."
+    },
+    {
+      "name": "ابنیه و عمران",
+      "name_en": "Buildings and civil works",
+      "detail": "اجرای عملیات ساختمانی و عمرانی، سازه‌ها و زیرساخت‌های وابسته.",
+      "detail_en": "Building construction, civil works and supporting infrastructure."
+    }
+  ],
+  "equipment": [
+    {
+      "name": "بلدوزر کوماتسو D155",
+      "name_en": "Komatsu D155 bulldozer",
+      "detail": "۱ دستگاه",
+      "detail_en": "1 unit"
+    },
+    {
+      "name": "بیل مکانیکی PC220-7",
+      "name_en": "PC220-7 excavator",
+      "detail": "۲ دستگاه",
+      "detail_en": "2 units"
+    },
+    {
+      "name": "بیل مکانیکی کوماتسو PC200-7",
+      "name_en": "Komatsu PC200-7 excavator",
+      "detail": "۱ دستگاه",
+      "detail_en": "1 unit"
+    },
+    {
+      "name": "بیل مکانیکی ولوو EC210",
+      "name_en": "Volvo EC210 excavator",
+      "detail": "تعداد نامشخص",
+      "detail_en": "Quantity unknown"
+    },
+    {
+      "name": "بیل مکانیکی هیوندای",
+      "name_en": "Hyundai excavator",
+      "detail": "۱ دستگاه",
+      "detail_en": "1 unit"
+    },
+    {
+      "name": "بیل مکانیکی دوسان ۴۷۰",
+      "name_en": "Doosan 470 excavator",
+      "detail": "۱ دستگاه",
+      "detail_en": "1 unit"
+    },
+    {
+      "name": "غلتک هپکو HCD100c",
+      "name_en": "HEPCO HCD100c roller",
+      "detail": "۲ دستگاه",
+      "detail_en": "2 units"
+    },
+    {
+      "name": "گریدر کوماتسو",
+      "name_en": "Komatsu grader",
+      "detail": "۱ دستگاه",
+      "detail_en": "1 unit"
+    },
+    {
+      "name": "گریدر هپکو",
+      "name_en": "HEPCO grader",
+      "detail": "۱ دستگاه",
+      "detail_en": "1 unit"
+    },
+    {
+      "name": "لودر XGMA932",
+      "name_en": "XGMA932 loader",
+      "detail": "۱ دستگاه",
+      "detail_en": "1 unit"
+    },
+    {
+      "name": "لودر XG958",
+      "name_en": "XG958 loader",
+      "detail": "۱ دستگاه",
+      "detail_en": "1 unit"
+    },
+    {
+      "name": "لودر ZL50",
+      "name_en": "ZL50 loader (listed as Komatsu)",
+      "detail": "۱ دستگاه",
+      "detail_en": "1 unit"
+    },
+    {
+      "name": "لودر کوماتسو W470",
+      "name_en": "Komatsu W470 loader",
+      "detail": "۱ دستگاه",
+      "detail_en": "1 unit"
+    },
+    {
+      "name": "مینی‌لودر",
+      "name_en": "Compact loader",
+      "detail": "۱ دستگاه",
+      "detail_en": "1 unit"
+    },
+    {
+      "name": "جامبو دریل فوروکاوا",
+      "name_en": "Furukawa jumbo drill",
+      "detail": "۱ دستگاه",
+      "detail_en": "1 unit"
+    },
+    {
+      "name": "دریل واگن تامراک ۶۰۰",
+      "name_en": "Tamrock 600 wagon drill",
+      "detail": "تعداد نامشخص",
+      "detail_en": "Quantity unknown"
+    },
+    {
+      "name": "دستگاه حفاری سویل‌مک SR50",
+      "name_en": "Soilmec SR50 drilling rig",
+      "detail": "تعداد نامشخص",
+      "detail_en": "Quantity unknown"
+    },
+    {
+      "name": "تانکر آبپاش",
+      "name_en": "Water sprinkler tanker",
+      "detail": "۲ دستگاه",
+      "detail_en": "2 units"
+    },
+    {
+      "name": "تریلی کفی",
+      "name_en": "Flatbed trailer",
+      "detail": "۱ دستگاه",
+      "detail_en": "1 unit"
+    },
+    {
+      "name": "جرثقیل ۱۰ تا ۳۵ تن",
+      "name_en": "10–35 tonne crane",
+      "detail": "۱ دستگاه",
+      "detail_en": "1 unit"
+    },
+    {
+      "name": "جرثقیل دروازه‌ای",
+      "name_en": "Gantry crane",
+      "detail": "تعداد نامشخص",
+      "detail_en": "Quantity unknown"
+    },
+    {
+      "name": "لیفتراک",
+      "name_en": "Forklift",
+      "detail": "۱ دستگاه",
+      "detail_en": "1 unit"
+    },
+    {
+      "name": "بنز خاور",
+      "name_en": "Mercedes-Benz Khavar truck",
+      "detail": "۱ دستگاه",
+      "detail_en": "1 unit"
+    },
+    {
+      "name": "کامیون کمپرسی",
+      "name_en": "Dump truck",
+      "detail": "۳ دستگاه",
+      "detail_en": "3 units"
+    },
+    {
+      "name": "کمپرسی جفت آمیکو",
+      "name_en": "Amico tandem-axle dump truck",
+      "detail": "۲ دستگاه",
+      "detail_en": "2 units"
+    },
+    {
+      "name": "تراک‌میکسر",
+      "name_en": "Truck mixer",
+      "detail": "۲ دستگاه",
+      "detail_en": "2 units"
+    },
+    {
+      "name": "مینی‌بوس",
+      "name_en": "Minibus",
+      "detail": "تعداد نامشخص",
+      "detail_en": "Quantity unknown"
+    },
+    {
+      "name": "بچینگ",
+      "name_en": "Concrete batching plant",
+      "detail": "۱ دستگاه",
+      "detail_en": "1 unit"
+    },
+    {
+      "name": "پمپ بتن موبایل",
+      "name_en": "Mobile concrete pump",
+      "detail": "۱ دستگاه",
+      "detail_en": "1 unit"
+    },
+    {
+      "name": "پمپ بتن زمینی",
+      "name_en": "Stationary concrete pump",
+      "detail": "۱ دستگاه",
+      "detail_en": "1 unit"
+    },
+    {
+      "name": "تاور کرین",
+      "name_en": "Tower crane",
+      "detail": "۲ دستگاه",
+      "detail_en": "2 units"
+    },
+    {
+      "name": "تراکتور",
+      "name_en": "Tractor",
+      "detail": "۱ دستگاه",
+      "detail_en": "1 unit"
+    },
+    {
+      "name": "دیزل ژنراتور",
+      "name_en": "Diesel generator",
+      "detail": "۳ دستگاه",
+      "detail_en": "3 units"
+    },
+    {
+      "name": "کمپرسور باد",
+      "name_en": "Air compressor",
+      "detail": "۱ دستگاه",
+      "detail_en": "1 unit"
+    },
+    {
+      "name": "دامپر",
+      "name_en": "Site dumper",
+      "detail": "۱ دستگاه",
+      "detail_en": "1 unit"
+    },
+    {
+      "name": "آسانسور کارگاهی",
+      "name_en": "Construction hoist",
+      "detail": "تعداد نامشخص",
+      "detail_en": "Quantity unknown"
+    },
+    {
+      "name": "میکسر ریلی",
+      "name_en": "Rail-mounted mixer",
+      "detail": "۱ دستگاه",
+      "detail_en": "1 unit"
+    },
+    {
+      "name": "سنگ‌شکن",
+      "name_en": "Rock crusher",
+      "detail": "۱ دستگاه",
+      "detail_en": "1 unit"
+    },
+    {
+      "name": "ماشین سواری",
+      "name_en": "Passenger car",
+      "detail": "۳ دستگاه",
+      "detail_en": "3 units"
+    }
+  ],
+  "clients": [
+    {
+      "name": "شرکت آب منطقه‌ای لرستان",
+      "name_en": "Lorestan Regional Water Company",
+      "detail": "کارفرمای عملیات تکمیلی آبرسانی شهر ازنا، شبکه آبیاری و زهکشی اراضی جایدر.",
+      "detail_en": "Listed as the client for Completion works for Azna’s water supply; Jaydar irrigation and drainage network."
+    },
+    {
+      "name": "شرکت مناطق نفت‌خیز جنوب",
+      "name_en": "National Iranian South Oil Company",
+      "detail": "کارفرمای خط انتقال پساب واحدهای نمک‌زدایی مارون ۱، ۴ و ۶.",
+      "detail_en": "Listed as the client for Effluent pipeline for Marun desalting units 1, 4 and 6."
+    },
+    {
+      "name": "جهاد کشاورزی لرستان",
+      "name_en": "Lorestan Agricultural Jihad Organization",
+      "detail": "کارفرمای شبکه آبیاری اراضی پایاب سد حوضیان، آبیاری و زهکشی اراضی پایاب سد ایوشان.",
+      "detail_en": "Listed as the client for Irrigation network downstream of Houzian Dam; Irrigation and drainage downstream of Eyvashan Dam."
+    },
+    {
+      "name": "آب و فاضلاب لرستان",
+      "name_en": "Lorestan Water and Wastewater Company",
+      "detail": "کارفرمای آبرسانی مجتمع روستای کورشوراب، خط انتقال و مخزن کوی علی‌آباد، احداث مخزن ۵٬۰۰۰ مترمکعبی خرم‌آباد.",
+      "detail_en": "Listed as the client for Water supply for the Kurshurab rural complex; Transmission line and reservoir in Kuy-e Aliabad; Construction of a 5,000 m³ reservoir in Khorramabad."
+    },
+    {
+      "name": "شهرداری تهران",
+      "name_en": "Tehran Municipality",
+      "detail": "کارفرمای ساماندهی رودخانه جاجرود لواسان.",
+      "detail_en": "Listed as the client for River improvement works on the Jajrud in Lavasan."
+    },
+    {
+      "name": "شرکت گاز لرستان",
+      "name_en": "Lorestan Gas Company",
+      "detail": "کارفرمای خط انتقال گاز ۱۲ اینچ پلدختر–دره‌شهر، احداث خط تغذیه شهر معمولان.",
+      "detail_en": "Listed as the client for 12-inch Poldokhtar–Darreh Shahr gas transmission line; Construction of the Mamulan gas feeder line."
+    },
+    {
+      "name": "آب و فاضلاب کرج",
+      "name_en": "Karaj Water and Wastewater Company",
+      "detail": "کارفرمای اجرای خط نیمه‌اصلی فاضلاب کرج.",
+      "detail_en": "Listed as the client for Construction of the Karaj secondary sewer main."
+    }
+  ],
+  "certificates": [
+    {
+      "name": "گواهینامه صلاحیت پیمانکاری",
+      "name_en": "Contractor qualification certificate",
+      "detail": "رده‌ها و تعداد کار مجاز درج‌شده:\nآب: پایهٔ ۲، ۵ کار مجاز\nتأسیسات و تجهیزات: پایهٔ ۳، ۵ کار مجاز\nنفت و گاز: پایهٔ ۵، ۳ کار مجاز\nصنعت: پایهٔ ۵، ۳ کار مجاز\nحداکثر تاریخ اعتبار درج‌شده: ۱۴۰۷/۰۲/۰۱. ملاک بررسی وضعیت و ظرفیت فعلی، سامانه ساجار سازمان برنامه و بودجه است.",
+      "detail_en": "Grades and permitted jobs shown on the certificate:\nWater: Grade 2, 5 jobs\nFacilities and equipment: Grade 3, 5 jobs\nOil and gas: Grade 5, 3 jobs\nIndustry: Grade 5, 3 jobs\nLatest validity date printed on the certificate: 1407/02/01 (Solar Hijri). Current status and capacity are subject to the Plan and Budget Organization’s SAJAR register.",
+      "role": "سازمان برنامه و بودجه کشور",
+      "role_en": "Iran’s Plan and Budget Organization"
+    },
+    {
+      "name": "گواهینامه تأیید صلاحیت ایمنی پیمانکاری",
+      "name_en": "Contracting safety competence certificate",
+      "detail": "تاریخ صدور درج‌شده ۱۴۰۳/۰۴/۳۱ و مدت اعتبار نسخهٔ سند دو سال است. تمدید گواهی تأیید نشده است.",
+      "detail_en": "The certificate was issued on 1403/04/31 (Solar Hijri) for a two-year term. Renewal has not been verified.",
+      "role": "اداره کل تعاون، کار و رفاه اجتماعی استان تهران",
+      "role_en": "Tehran Provincial Department of Cooperatives, Labour and Social Welfare"
+    },
+    {
+      "name": "مدیریت کیفیت (ISO 9001)",
+      "name_en": "Quality management (ISO 9001)",
+      "detail": "دامنهٔ درج‌شده شامل تأمین تجهیزات، زیرساخت و اجرای خطوط انتقال آب، گاز، نفت و پتروشیمی و احداث ایستگاه‌های وابسته است. اعتبار فعلی آن استعلام نشده است.",
+      "detail_en": "The stated scope covers equipment supply, infrastructure and construction of water, gas, oil and petrochemical transmission lines and related stations. Recorded. Current validity has not been verified.",
+      "role": "BRSM",
+      "role_en": "BRSM"
+    },
+    {
+      "name": "مدیریت محیط‌زیست (ISO 14001)",
+      "name_en": "Environmental management (ISO 14001)",
+      "detail": "دامنهٔ درج‌شده شامل تأمین تجهیزات، زیرساخت و اجرای خطوط انتقال آب، گاز، نفت و پتروشیمی و احداث ایستگاه‌های وابسته است. اعتبار فعلی آن استعلام نشده است.",
+      "detail_en": "The stated scope covers equipment supply, infrastructure and construction of water, gas, oil and petrochemical transmission lines and related stations. Recorded. Current validity has not been verified.",
+      "role": "BRSM",
+      "role_en": "BRSM"
+    },
+    {
+      "name": "مدیریت ایمنی و بهداشت شغلی (ISO 45001)",
+      "name_en": "Occupational health and safety management (ISO 45001)",
+      "detail": "دامنهٔ درج‌شده شامل تأمین تجهیزات، زیرساخت و اجرای خطوط انتقال آب، گاز، نفت و پتروشیمی و احداث ایستگاه‌های وابسته است. اعتبار فعلی آن استعلام نشده است.",
+      "detail_en": "The stated scope covers equipment supply, infrastructure and construction of water, gas, oil and petrochemical transmission lines and related stations. Recorded. Current validity has not been verified.",
+      "role": "BRSM",
+      "role_en": "BRSM"
+    },
+    {
+      "name": "بهداشت، ایمنی و محیط‌زیست (HSE)",
+      "name_en": "Health, safety and environment (HSE)",
+      "detail": "دامنهٔ درج‌شده شامل تأمین تجهیزات، زیرساخت و اجرای خطوط انتقال آب، گاز، نفت و پتروشیمی و احداث ایستگاه‌های وابسته است. اعتبار فعلی آن استعلام نشده است.",
+      "detail_en": "The stated scope covers equipment supply, infrastructure and construction of water, gas, oil and petrochemical transmission lines and related stations. Recorded. Current validity has not been verified.",
+      "role": "BRSM",
+      "role_en": "BRSM"
+    },
+    {
+      "name": "سیستم مدیریت یکپارچه (IMS)",
+      "name_en": "Integrated Management System (IMS)",
+      "detail": "دامنهٔ درج‌شده شامل تأمین تجهیزات و تأسیسات، اجرای خطوط انتقال و احداث ایستگاه‌های وابسته است. تاریخ انقضای درج‌شده ۲۴ اوت ۲۰۲۴ است.",
+      "detail_en": "The stated scope covers equipment and facilities supply, transmission-line works and construction of related stations. The printed expiry date is 24 August 2024."
+    },
+    {
+      "name": "عضویت حقوقی انجمن بتن ایران",
+      "name_en": "Corporate membership, Iranian Concrete Institute",
+      "detail": "شروع عضویت درج‌شده ۱۴۰۲/۰۷/۲۵ و تاریخ اعتبار گواهی ۱۴۰۳/۰۷/۳۰ است. وضعیت عضویت فعلی در سند مشخص نیست.",
+      "detail_en": "The recorded membership start is 1402/07/25 and the certificate lists validity through 1403/07/30 (Solar Hijri dates). The document does not establish current membership.",
+      "role": "انجمن بتن ایران",
+      "role_en": "Iranian Concrete Institute"
+    },
+    {
+      "name": "عضویت سندیکای شرکت‌های ساختمانی ایران",
+      "name_en": "Membership, Iranian Syndicate of Construction Companies",
+      "detail": "تاریخ عضویت ثبت‌شده ۲۰ نوامبر ۲۰۲۳ و تاریخ صدور گواهی ۳۰ ژانویهٔ ۲۰۲۴ است. مدت اعتبار نسخهٔ سند دو سال از تاریخ صدور است.",
+      "detail_en": "The recorded membership date is 20 November 2023 and the issue date is 30 January 2024. The certificate states a two-year validity period from issue.",
+      "role": "سندیکای شرکت‌های ساختمانی ایران",
+      "role_en": "Iranian Syndicate of Construction Companies"
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "تقدیر از پروژهٔ شبکه آبیاری و زهکشی حوضیان",
+      "name_en": "Commendations for the Houzian irrigation and drainage network",
+      "detail": "دو تقدیرنامه از تلاش تیم اجرایی در پیشبرد و اجرای شبکه آبیاری و زهکشی اراضی پایاب سد حوضیان قدردانی می‌کنند.",
+      "detail_en": "Two letters thank the project team for its work on the irrigation and drainage network downstream of Houzian Dam."
+    },
+    {
+      "name": "تقدیر از پروژهٔ شبکه آبیاری و زهکشی جایدر",
+      "name_en": "Commendation for the Jaydar irrigation and drainage network",
+      "detail": "تقدیرنامه از اجرای شبکه آبیاری تحت فشار و زهکشی دشت جایدر قدردانی می‌کند.",
+      "detail_en": "The letter thanks the team for building the pressurized irrigation and drainage network in the Jaydar plain."
+    },
+    {
+      "name": "تقدیر از پروژهٔ خط انتقال فلزی کمندان",
+      "name_en": "Commendation for the Kamandan metal transmission line",
+      "detail": "تقدیرنامه از شرکت و تیم اجرایی بابت اجرای پروژهٔ خط انتقال فلزی کمندان قدردانی می‌کند.",
+      "detail_en": "The letter commends the company and site team for their work on the Kamandan metal transmission line."
+    },
+    {
+      "name": "تقدیر از پروژهٔ شبکه آبیاری و زهکشی ایوشان",
+      "name_en": "Commendation for the Eyvashan irrigation and drainage network",
+      "detail": "تقدیرنامه به پیشبرد شبکه آبیاری و زهکشی اراضی پایاب سد ایوشان اشاره می‌کند.",
+      "detail_en": "The letter recognizes progress on the irrigation and drainage network downstream of Eyvashan Dam."
+    }
+  ],
+  "gallery": [
+    {
+      "name": "لودر چرخ‌لاستیکی",
+      "name_en": "Wheel loader",
+      "detail": "",
+      "detail_en": "",
+      "asset": "/images/company-portfolio/p07-01.webp"
+    },
+    {
+      "name": "غلتک راه‌سازی",
+      "name_en": "Road roller",
+      "detail": "",
+      "detail_en": "",
+      "asset": "/images/company-portfolio/p07-02.webp"
+    },
+    {
+      "name": "تانکر آبپاش",
+      "name_en": "Water sprinkler tanker",
+      "detail": "",
+      "detail_en": "",
+      "asset": "/images/company-portfolio/p07-03.webp"
+    },
+    {
+      "name": "جرثقیل کامیونی",
+      "name_en": "Truck-mounted crane",
+      "detail": "",
+      "detail_en": "",
+      "asset": "/images/company-portfolio/p07-04.webp"
+    },
+    {
+      "name": "بلدوزر",
+      "name_en": "Bulldozer",
+      "detail": "",
+      "detail_en": "",
+      "asset": "/images/company-portfolio/p07-05.webp"
+    },
+    {
+      "name": "بارگیری کامیون کمپرسی",
+      "name_en": "Loading a dump truck",
+      "detail": "",
+      "detail_en": "",
+      "asset": "/images/company-portfolio/p08-01.webp"
+    },
+    {
+      "name": "تراک‌میکسر بتن",
+      "name_en": "Concrete mixer truck",
+      "detail": "",
+      "detail_en": "",
+      "asset": "/images/company-portfolio/p08-02.webp"
+    },
+    {
+      "name": "گریدر در کارگاه",
+      "name_en": "Grader at work",
+      "detail": "",
+      "detail_en": "",
+      "asset": "/images/company-portfolio/p08-03.webp"
+    },
+    {
+      "name": "ایستگاه بچینگ بتن",
+      "name_en": "Concrete batching plant",
+      "detail": "",
+      "detail_en": "",
+      "asset": "/images/company-portfolio/p08-04.webp"
+    },
+    {
+      "name": "لوله در ترانشه",
+      "name_en": "Pipe in an excavated trench",
+      "detail": "",
+      "detail_en": "",
+      "asset": "/images/company-portfolio/p09-01.webp"
+    },
+    {
+      "name": "مسیر خط لوله کنار تأسیسات",
+      "name_en": "Pipeline alignment beside site facilities",
+      "detail": "",
+      "detail_en": "",
+      "asset": "/images/company-portfolio/p09-02.webp"
+    },
+    {
+      "name": "شیرآلات و اتصالات آبی",
+      "name_en": "Water valves and pipe fittings",
+      "detail": "",
+      "detail_en": "",
+      "asset": "/images/company-portfolio/p09-03.webp"
+    },
+    {
+      "name": "جانمایی لوله در کارگاه",
+      "name_en": "Positioning pipe at the work site",
+      "detail": "",
+      "detail_en": "",
+      "asset": "/images/company-portfolio/p09-04.webp"
+    },
+    {
+      "name": "خط لوله در مسیر خاکی",
+      "name_en": "Pipeline across an earthwork site",
+      "detail": "",
+      "detail_en": "",
+      "asset": "/images/company-portfolio/p09-05.webp"
+    },
+    {
+      "name": "خاک‌برداری مسیر خط لوله",
+      "name_en": "Excavation along a pipeline alignment",
+      "detail": "",
+      "detail_en": "",
+      "asset": "/images/company-portfolio/p09-06.webp"
+    },
+    {
+      "name": "کار ماشین‌آلات در مسیر خط لوله",
+      "name_en": "Machinery at a pipeline work site",
+      "detail": "",
+      "detail_en": "",
+      "asset": "/images/company-portfolio/p09-07.webp"
+    },
+    {
+      "name": "عملیات عمرانی در بستر رودخانه",
+      "name_en": "Civil works in a river channel",
+      "detail": "",
+      "detail_en": "",
+      "asset": "/images/company-portfolio/p09-08.webp"
+    },
+    {
+      "name": "کارگاه ساماندهی بستر رودخانه",
+      "name_en": "River channel improvement site",
+      "detail": "",
+      "detail_en": "",
+      "asset": "/images/company-portfolio/p09-09.webp"
+    },
+    {
+      "name": "جابجایی لوله با تجهیزات بالابر",
+      "name_en": "Pipe handling with lifting equipment",
+      "detail": "",
+      "detail_en": "",
+      "asset": "/images/company-portfolio/p09-10.webp"
+    },
+    {
+      "name": "جوشکاری در محل اتصال لوله",
+      "name_en": "Field welding at a pipe joint",
+      "detail": "",
+      "detail_en": "",
+      "asset": "/images/company-portfolio/p09-11.webp"
+    },
+    {
+      "name": "خاک‌برداری با بیل مکانیکی",
+      "name_en": "Excavator working on a hillside",
+      "detail": "",
+      "detail_en": "",
+      "asset": "/images/company-portfolio/p09-12.webp"
+    }
+  ],
+  "solar": [
+    {
+      "name": "نیروگاه خورشیدی ۱۰ مگاواتی اردکان، یزد",
+      "name_en": "10 MW Ardakan Solar Power Plant, Yazd",
+      "asset": "/images/solar-iran-ardakan-array.webp"
+    },
+    {
+      "name": "ردیف پنل‌های نیروگاه خورشیدی مشهد",
+      "name_en": "Panel rows at Mashhad Solar Power Plant",
+      "asset": "/images/solar-iran-mashhad-array.webp"
+    },
+    {
+      "name": "نمای هوایی نیروگاه خورشیدی لامرد، فارس",
+      "name_en": "Aerial view of Lamerd Solar Power Plant, Fars",
+      "asset": "/images/solar-iran-lamerd.webp"
+    },
+    {
+      "name": "نمای پنل‌های نیروگاه اردکان هنگام غروب",
+      "name_en": "Ardakan Solar Power Plant at sunset",
+      "asset": "/images/solar-iran-ardakan-front.webp"
+    },
+    {
+      "name": "نمای نزدیک پنل‌های نیروگاه خورشیدی مشهد",
+      "name_en": "Close view of panels at Mashhad Solar Power Plant",
+      "asset": "/images/solar-iran-mashhad-panels.webp"
+    },
+    {
+      "name": "نیروگاه خورشیدی مشهد",
+      "name_en": "Mashhad Solar Power Plant",
+      "asset": "/images/solar-iran-mashhad.webp"
+    }
+  ],
   "services": [
+    {
+      "title": "اجرای خطوط انتقال و شبکه‌ها",
+      "title_en": "Pipeline and network construction",
+      "description": "خطوط انتقال آب، نفت، گاز و پتروشیمی و شبکه‌های آبیاری، زهکشی و فاضلاب را اجرا می‌کنیم.",
+      "description_en": "We build water, oil, gas and petrochemical transmission lines, irrigation and drainage networks, and sewers.",
+      "icon": "build"
+    },
+    {
+      "title": "احداث ایستگاه پمپاژ، مخزن و تصفیه‌خانه",
+      "title_en": "Pumping stations, reservoirs and treatment plants",
+      "description": "ایستگاه پمپاژ، مخزن ذخیره، تصفیه‌خانه و تأسیسات وابسته را می‌سازیم.",
+      "description_en": "We build pumping stations, storage reservoirs, treatment plants and related facilities.",
+      "icon": "build"
+    },
+    {
+      "title": "تأسیسات مکانیکی، برقی و حرارتی",
+      "title_en": "Mechanical, electrical and thermal installations",
+      "description": "تجهیزات مکانیکی و برقی و سامانه‌های گرمایش و سرمایش را می‌سازیم، تأمین می‌کنیم و نصب می‌کنیم.",
+      "description_en": "We build, supply and install mechanical and electrical equipment and heating and cooling systems.",
+      "icon": "supply"
+    },
     {
       "title": "مهندسی و طراحی",
       "title_en": "Engineering and design",
-      "description": "بررسی نیاز پروژه، طراحی فنی و برنامه‌ریزی اجرا.",
-      "description_en": "Requirements assessment, technical design and execution planning.",
+      "description": "نیازهای فنی پروژه را بررسی می‌کنیم، طراحی را انجام می‌دهیم و برای اجرا برنامه می‌ریزیم.",
+      "description_en": "We review project requirements, prepare the technical design and plan the work.",
       "icon": "design"
     },
     {
       "title": "ساخت و نصب صنعتی",
       "title_en": "Industrial construction",
-      "description": "اجرای سازه‌ها و نصب تجهیزات و سامانه‌های صنعتی.",
-      "description_en": "Construction and installation of industrial structures and systems.",
+      "description": "سازه‌های صنعتی را می‌سازیم و تجهیزات و سامانه‌های آن‌ها را نصب می‌کنیم.",
+      "description_en": "We build industrial structures and install their equipment and systems.",
       "icon": "build"
     },
     {
       "title": "تأمین تجهیزات",
       "title_en": "Equipment supply",
-      "description": "بررسی مشخصات و تأمین تجهیزات متناسب با نیاز پروژه.",
-      "description_en": "Specification review and equipment sourcing for your project.",
+      "description": "مشخصات فنی را بررسی می‌کنیم و تجهیزات موردنیاز را تهیه می‌کنیم.",
+      "description_en": "We check the technical specifications and source the required equipment.",
       "icon": "supply"
     },
     {
       "title": "راه‌اندازی و پشتیبانی",
       "title_en": "Commissioning and support",
-      "description": "هماهنگی مراحل راه‌اندازی، تحویل و پشتیبانی.",
-      "description_en": "Commissioning, handover and support coordination.",
+      "description": "راه‌اندازی و تحویل پروژه را هماهنگ می‌کنیم و پس از تحویل پشتیبانی ارائه می‌دهیم.",
+      "description_en": "We coordinate commissioning and handover and provide support after delivery.",
       "icon": "maintain"
     }
   ]

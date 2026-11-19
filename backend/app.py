@@ -18,8 +18,14 @@ DB = os.getenv('DATABASE_PATH', 'data/jonoobco.db')
 MEDIA = Path(DB).parent / 'media'
 USERNAME = os.getenv('ADMIN_USERNAME', 'admin')
 PASSWORD = os.environ.get('ADMIN_PASSWORD', '')
-if not 16 <= len(PASSWORD) <= 256 or PASSWORD == 'replace-with-a-long-random-password':
-    raise RuntimeError('ADMIN_PASSWORD must contain at least 16 characters')
+LOCAL_SHORT_PASSWORD = (
+    os.getenv('ALLOW_SHORT_LOCAL_ADMIN_PASSWORD', '').lower() == 'true'
+    and os.getenv('BIND_ADDRESS') == '127.0.0.1'
+    and os.getenv('COOKIE_SECURE', 'false').lower() == 'false'
+)
+minimum_password_length = 12 if LOCAL_SHORT_PASSWORD else 16
+if not minimum_password_length <= len(PASSWORD) <= 256 or PASSWORD == 'replace-with-a-long-random-password':
+    raise RuntimeError(f'ADMIN_PASSWORD must contain at least {minimum_password_length} characters')
 SALT = secrets.token_bytes(16)
 PASSWORD_HASH = hashlib.scrypt(PASSWORD.encode(), salt=SALT, n=16384, r=8, p=1)
 SECURE = os.getenv('COOKIE_SECURE', 'false').lower() == 'true'
@@ -143,6 +149,11 @@ class Entry(TextModel):
     lat: float | None = Field(default=None,ge=-90,le=90)
     lon: float | None = Field(default=None,ge=-180,le=180)
 
+class SolarPhoto(TextModel):
+    name: str = Field(min_length=1,max_length=200)
+    name_en: str = Field(default='',max_length=200)
+    asset: Asset = Field(min_length=1,max_length=200)
+
 class Content(TextModel):
     company: str = Field(min_length=1,max_length=100)
     tagline: str = Field(min_length=1,max_length=200)
@@ -151,6 +162,9 @@ class Content(TextModel):
     phone: str = Field(max_length=100)
     email: str = Field(max_length=200)
     address: str = Field(max_length=500)
+    postal_code: str = Field(default='',pattern=r'^(?:[0-9]{10})?$')
+    registration_number: str = Field(default='',max_length=20,pattern=r'^[0-9]*$')
+    national_id: str = Field(default='',pattern=r'^(?:[0-9]{11})?$')
     services: list[Service] = Field(max_length=20)
     projects: list[Project] = Field(max_length=100)
     company_en: str = Field(default='',max_length=100)
@@ -171,8 +185,10 @@ class Content(TextModel):
     equipment: list[Entry] = Field(default_factory=list,max_length=40)
     clients: list[Entry] = Field(default_factory=list,max_length=40)
     certificates: list[Entry] = Field(default_factory=list,max_length=40)
+    testimonials: list[Entry] = Field(default_factory=list,max_length=40)
     documents: list[Entry] = Field(default_factory=list,max_length=40)
     gallery: list[Entry] = Field(default_factory=list,max_length=60)
+    solar: list[SolarPhoto] = Field(default_factory=list,max_length=60)
     locations: list[Entry] = Field(default_factory=list,max_length=20)
 
 class Message(TextModel):
@@ -224,22 +240,36 @@ def update(body: Content):
     if len({p.id for p in body.projects}) != len(body.projects):
         raise HTTPException(422,'شناسه پروژه‌ها باید یکتا باشد.')
     pictures = ('jpg','png','webp')
-    validate_asset(body.logo,pictures)
+    if body.logo != DEFAULT['logo']:
+        validate_asset(body.logo,pictures)
+    bundled_solar_images = {photo['asset'] for photo in DEFAULT['solar']}
+    bundled_gallery_images = {photo['asset'] for photo in DEFAULT['gallery']}
+    for photo in body.solar:
+        if photo.asset not in bundled_solar_images:
+            validate_asset(photo.asset,pictures)
     for project in body.projects:
         for photo in project.photos:
             validate_asset(photo,pictures)
         for video in project.videos:
             validate_asset(video,('mp4',))
         validate_asset(project.endorsement,('pdf',))
-    for section in ('managers','industries','equipment','clients','certificates','documents','gallery','locations'):
+    for section in ('managers','industries','equipment','clients','certificates','testimonials','documents','gallery','locations'):
         extensions = ('pdf',) if section=='documents' else (*pictures,'pdf') if section=='certificates' else pictures
         for item in getattr(body,section):
-            validate_asset(item.asset,extensions)
+            if section != 'gallery' or item.asset not in bundled_gallery_images:
+                validate_asset(item.asset,extensions)
             validate_asset(item.video,('mp4',))
             if section=='locations' and (item.lat is None) != (item.lon is None):
                 raise HTTPException(422,'برای نمایش روی نقشه، هر دو مختصات موقعیت را وارد کنید.')
     with db() as c:
-        c.execute('UPDATE content SET body=? WHERE id=1',(body.model_dump_json(),))
+        if 'solar' in body.model_fields_set:
+            c.execute('UPDATE content SET body=? WHERE id=1',(body.model_dump_json(),))
+        else:
+            c.execute("""
+                UPDATE content
+                SET body=json_patch(?, json_object('solar', json_extract(body, '$.solar')))
+                WHERE id=1
+                """, (body.model_dump_json(exclude={'solar'}),))
     return {'ok':True}
 
 @app.post('/api/contact',status_code=201)

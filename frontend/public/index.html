@@ -12,8 +12,16 @@
 <header><div class="container nav">
 <a href="/" id="home-link" class="brand"><span class="brand-mark" aria-hidden="true">آ<span></span></span><span><b data-company>توسعه آبادگران فردا</b><small>INDUSTRIAL CONTRACTING</small></span></a>
 <button type="button" class="menu-toggle" aria-controls="navigation" aria-expanded="false">☰</button>
-<nav id="navigation"><a href="#about" data-i="about"></a><a href="#services" data-i="services"></a><a href="#projects" data-i="projects"></a><a href="#resources" data-i="resources"></a><a href="#contact" data-i="contact"></a></nav>
-<div class="header-actions"><button type="button" id="open-search" class="icon-button" aria-label="جست‌وجو"><span aria-hidden="true">⌕</span></button><a id="language" class="language" href="/?lang=en" hreflang="en" lang="en">EN</a><a class="button small header-cta" href="#contact" data-i="work"></a></div>
+<nav id="navigation"><a href="#about" data-i="about"></a><a href="#services" data-i="services"></a><a href="#solar" data-i="solarEnergy"></a><a href="#projects" data-i="projects"></a><a href="#resources" data-i="resources"></a><a href="#contact" data-i="contact"></a></nav>
+<div class="header-actions">
+<button type="button" id="open-search" class="icon-button" aria-label="جست‌وجو"><span aria-hidden="true">⌕</span></button>
+<div class="language-switch" role="group" aria-label="زبان سایت" dir="ltr">
+<span class="language-globe" aria-hidden="true">🌐︎</span>
+<a href="/" hreflang="fa" lang="fa" aria-label="فارسی" aria-current="true">FA</a>
+<a href="/?lang=en" hreflang="en" lang="en" aria-label="English">EN</a>
+</div>
+<a class="button small header-cta" href="#contact" data-i="work"></a>
+</div>
 </div></header>
 <main id="main">
 <section class="hero"><div class="hero-image" aria-hidden="true"></div><div class="container hero-inner">
@@ -21,12 +29,35 @@
 <p id="hero-description"></p><div class="hero-actions"><a class="button" href="#projects"><span data-i="projects"></span><span aria-hidden="true">＋</span></a><a class="text-link" href="#services" data-i="explore"></a></div>
 <div class="hero-bottom"><span id="hero-tagline"></span><span dir="ltr">ENGINEERING · PROCUREMENT · CONSTRUCTION</span></div></div></section>
 <section class="capabilities-strip" aria-label="Capabilities"><div class="container"><span data-i="capIntro"></span><b data-i="engineering"></b><i aria-hidden="true">＋</i><b data-i="procurement"></b><i aria-hidden="true">＋</i><b data-i="construction"></b><i aria-hidden="true">＋</i><b data-i="commissioning"></b></div></section>
-<section id="services" class="section container"><div class="section-heading"><div><div class="eyebrow" data-i="services"></div><h2 data-i="serviceTitle"></h2></div><p data-i="serviceLead"></p></div><div id="services-grid" class="services-grid"></div><div id="industries" class="subsection"></div></section>
+<section id="services" class="section container"><div class="section-heading"><div><div class="eyebrow" data-i="services"></div><h2 data-i="serviceTitle"></h2></div><p data-i="serviceLead"></p></div><div class="services-carousel">
+  <button type="button" class="service-arrow previous" aria-controls="services-grid" hidden><span aria-hidden="true">‹</span></button>
+  <div id="services-grid" class="services-grid"></div>
+  <button type="button" class="service-arrow next" aria-controls="services-grid" hidden><span aria-hidden="true">›</span></button>
+</div><div id="industries" class="subsection"></div></section>
+<section id="solar" class="section solar-section" aria-labelledby="solar-title">
+  <div class="container">
+    <div class="section-heading">
+      <div><div class="eyebrow" data-i="solarEnergy"></div><h2 id="solar-title" data-i="solarTitle"></h2></div>
+      <p data-i="solarIntro"></p>
+    </div>
+    <div class="solar-facts">
+      <div><h3 data-i="solarPower"></h3><p data-i="solarPowerInfo"></p></div>
+      <div><h3 data-i="solarPlanning"></h3><p data-i="solarPlanningInfo"></p></div>
+      <div><h3 data-i="solarStorage"></h3><p data-i="solarStorageInfo"></p></div>
+    </div>
+    <div class="solar-gallery-heading" hidden>
+      <div><h3 id="solar-gallery-title" data-i="solarGallery"></h3><p data-i="solarExamples"></p></div>
+    </div>
+    <div id="solar-gallery" class="solar-gallery" role="region" aria-labelledby="solar-gallery-title" tabindex="0" hidden>
+      <div class="solar-track"></div>
+    </div>
+  </div>
+</section>
 <section id="about" class="about-section"><div class="container about-grid">
 <div class="about-visual"><img src="/images/construction.jpg" data-i-alt="aboutImage" loading="lazy" width="620" height="490"><div class="image-caption"><span data-i="aboutKicker"></span><b data-i="aboutCaption"></b></div></div>
 <div class="about-copy"><div class="eyebrow" data-i="about"></div><h2 data-i="aboutTitle"></h2><p id="about-text"></p><div id="history" class="history"><h3 data-i="history"></h3><p id="history-text"></p></div><a class="text-link dark" href="#leadership" data-i="leadership"></a></div>
 </div><div id="leadership" class="container subsection"></div></section>
-<section id="projects" class="section container"><div class="section-heading"><div><div class="eyebrow" data-i="projects"></div><h2 data-i="projectTitle"></h2></div></div>
+<section id="projects" class="section container"><div class="section-heading"><div><div class="eyebrow" data-i="projects"></div><h2 data-i="projectTitle"></h2></div><p id="portfolio-note" data-i="portfolioNote" hidden></p></div>
 <div class="filters"><label><span data-i="phase"></span><select id="phase-filter"><option value="" data-i="allPhases"></option><option value="ongoing" data-i="ongoing"></option><option value="completed" data-i="completed"></option></select></label><label><span data-i="category"></span><select id="category-filter"><option value="" data-i="allIndustries"></option></select></label></div>
 <div id="projects-grid" class="projects-grid"></div>
 </section>
@@ -35,7 +66,7 @@
 </div></section>
 <section id="resources" class="section container"><div class="section-heading"><div><div class="eyebrow" data-i="resources"></div><h2 data-i="resourceTitle"></h2></div></div>
 <nav id="resource-links" class="resource-links" aria-label="Resources"></nav>
-<div id="equipment" class="subsection"></div><div id="clients" class="subsection"></div><div id="certificates" class="subsection"></div><div id="documents" class="subsection"></div><div id="gallery" class="subsection"></div></section>
+<div id="equipment" class="subsection"></div><div id="clients" class="subsection"></div><div id="certificates" class="subsection"></div><div id="testimonials" class="subsection"></div><div id="documents" class="subsection"></div><div id="gallery" class="subsection"></div></section>
 <section id="contact" class="section contact-section"><div class="container contact-grid">
 <div><div class="eyebrow" data-i="contact"></div><h2><span data-i="contactTitle"></span><br><em data-i="contactAccent"></em></h2><p data-i="contactLead"></p>
 <div id="contact-details" class="contact-details"></div><div id="contact-actions" class="contact-actions"></div><p class="contact-note" data-i="privacy"></p></div>
@@ -47,7 +78,7 @@
 <button class="button" type="submit"><span data-i="send"></span><span aria-hidden="true">＋</span></button><p id="contact-status" class="form-status" role="status"></p></form>
 </div><div id="locations" class="container subsection"></div></section>
 </main>
-<footer><div class="container footer-top"><span class="brand"><span class="brand-mark" aria-hidden="true">آ<span></span></span><span><b data-company>توسعه آبادگران فردا</b><small>INDUSTRIAL CONTRACTING</small></span></span><p id="footer-tagline"></p><a href="/admin" data-i="admin"></a></div><div class="container footer-bottom"><span>© <span id="year"></span> <span data-company>توسعه آبادگران فردا</span></span></div></footer>
+<footer><div class="container footer-top"><span class="brand"><span class="brand-mark" aria-hidden="true">آ<span></span></span><span><b data-company>توسعه آبادگران فردا</b><small>INDUSTRIAL CONTRACTING</small></span></span><p id="footer-tagline"></p></div><div class="container footer-bottom"><span>© <span id="year"></span> <span data-company>توسعه آبادگران فردا</span></span><ul id="company-identifiers" class="company-identifiers" hidden></ul></div></footer>
 <dialog id="project-dialog" aria-labelledby="project-title"><button class="dialog-close" type="button">×</button><div id="project-detail"></div></dialog>
 <dialog id="search-dialog" aria-labelledby="search-title"><button class="dialog-close" type="button">×</button><div class="dialog-copy"><h2 id="search-title" data-i="search"></h2><label><span data-i="searchHint"></span><input type="search" id="search-input" maxlength="120"></label><div id="search-results" aria-live="polite"></div></div></dialog>
 <dialog id="image-dialog" aria-label="Image"><button class="dialog-close" type="button">×</button><img id="full-image" alt=""></dialog>

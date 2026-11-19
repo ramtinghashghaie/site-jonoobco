@@ -1,4 +1,34 @@
 export default {
+  "portfolioNote": [
+    "وضعیت هر پروژه مربوط به آخرین به‌روزرسانی است.",
+    "Project statuses are based on the last update."
+  ],
+  previousService: ['خدمت قبلی', 'Previous service'],
+  nextService: ['خدمت بعدی', 'Next service'],
+  sampleProjectPhoto: ['نمونه عملیات اجرایی شرکت', 'Example of the company’s site work'],
+  postalCode: ['کد پستی', 'Postal code'],
+  registrationNumber: ['شماره ثبت', 'Registration number'],
+  nationalId: ['شناسه ملی', 'National ID'],
+  solarEnergy: ['انرژی خورشیدی', 'Solar energy'],
+  solarTitle: ['پنل‌های خورشیدی', 'Solar panels'],
+  "solarIntro": [
+    "پنل خورشیدی را می‌توان روی سقف سوله، سایه‌بان پارکینگ یا روی زمین نصب کرد.",
+    "Solar panels can be installed on factory roofs, parking canopies or the ground."
+  ],
+  "solarPower": [
+    "تولید برق",
+    "Power generation"
+  ],
+  solarPowerInfo: ['سلول‌های فتوولتائیک نور خورشید را به برق مستقیم تبدیل می‌کنند. اینورتر آن را به برق متناوب تبدیل می‌کند.', 'Photovoltaic cells convert sunlight into direct current. An inverter converts it into alternating current.'],
+  "solarPlanning": [
+    "ظرفیت و محل نصب",
+    "System sizing and siting"
+  ],
+  solarPlanningInfo: ['فضای نصب، سایه‌اندازی، جهت پنل‌ها و الگوی مصرف در انتخاب ظرفیت سامانه اثر دارند.', 'Available space, shading, panel orientation and electricity use help determine system capacity.'],
+  solarStorage: ['اتصال به شبکه و ذخیره‌سازی', 'Grid connection and storage'],
+  solarStorageInfo: ['سامانه می‌تواند به شبکه متصل شود یا با باتری، بخشی از برق تولیدشده در روز را برای مصرف بعدی ذخیره کند.', 'A system can connect to the grid or use batteries to store some of the electricity generated during the day for later use.'],
+  solarGallery: ['نمونه‌های نصب پنل خورشیدی', 'Solar installation examples'],
+  solarExamples: ['عکس‌هایی از پروژه‌های خورشیدی در ایران', 'Photos of solar projects in Iran'],
   "skip": [
     "رفتن به محتوای اصلی",
     "Skip to content"
@@ -29,23 +59,23 @@ export default {
   ],
   "work": [
     "درخواست همکاری",
-    "Work with us"
+    "Project inquiry"
   ],
   "heroKicker": [
-    "پیمانکاری صنعتی و مهندسی",
-    "INDUSTRIAL CONTRACTING"
+    "توسعه آبادگران فردا",
+    "Tose’e Abadgaran Farda"
   ],
   "heroTitle": [
-    "از طراحی تا اجرا،",
-    "From engineering"
+    "اجرای پروژه‌های",
+    "Civil and industrial"
   ],
   "heroAccent": [
-    "در کنار پروژه شما.",
-    "to execution."
+    "عمرانی و صنعتی",
+    "construction"
   ],
   "explore": [
-    "آشنایی با توانمندی‌ها",
-    "Explore our services"
+    "خدمات شرکت",
+    "Our services"
   ],
   "capIntro": [
     "دامنه خدمات",
@@ -68,12 +98,12 @@ export default {
     "Commissioning"
   ],
   "serviceTitle": [
-    "خدمات و توانمندی‌های اجرایی",
-    "Industrial services"
+    "خدمات پیمانکاری",
+    "Contracting services"
   ],
   "serviceLead": [
-    "برای هماهنگی خدمات با نیازهای فنی پروژه، با ما تماس بگیرید.",
-    "Talk to us about the technical requirements of your project."
+    "برای استعلام قیمت، نوع کار و محل پروژه را مشخص کنید.",
+    "For a quote, tell us what work you need and where the project is located."
   ],
   "aboutImage": [
     "عملیات اجرایی در یک کارگاه ساختمانی",
@@ -84,12 +114,12 @@ export default {
     "ENGINEERING AND CONSTRUCTION"
   ],
   "aboutCaption": [
-    "از نقشه تا اجرا",
-    "From plans to construction"
+    "کارگاه ساختمانی",
+    "Construction site"
   ],
   "aboutTitle": [
-    "تخصص و پیشینه شرکت",
-    "Expertise and company history"
+    "پیشینه و حوزه فعالیت",
+    "Company background and scope of work"
   ],
   "history": [
     "تاریخچه شرکت",
@@ -144,20 +174,20 @@ export default {
     "Quality control and standards"
   ],
   "resourceTitle": [
-    "امکانات، سوابق و مدارک شرکت",
-    "Resources and company records"
+    "تجهیزات، گواهینامه‌ها و سوابق",
+    "Equipment, certificates and records"
   ],
   "contactTitle": [
-    "برای پروژه‌تان",
-    "Let’s discuss"
+    "درخواست همکاری",
+    "Project inquiries"
   ],
   "contactAccent": [
-    "گفت‌وگو کنیم.",
-    "your project."
+    "و استعلام قیمت",
+    "and quotes"
   ],
   "contactLead": [
-    "برای بررسی همکاری یا دریافت پیشنهاد قیمت، اطلاعات اولیه پروژه را ارسال کنید.",
-    "Share your project requirements to discuss working together or request a quote."
+    "نوع درخواست را انتخاب کنید و اطلاعات اولیه پروژه را بفرستید.",
+    "Choose an inquiry type and send us your initial project details."
   ],
   "privacy": [
     "اطلاعات شما برای پیگیری همین درخواست استفاده می‌شود.",
@@ -173,7 +203,7 @@ export default {
   ],
   "cooperation": [
     "درخواست همکاری",
-    "Work with us"
+    "Project inquiry"
   ],
   "quote": [
     "استعلام قیمت",
@@ -220,8 +250,8 @@ export default {
     "Search for a project, service or document"
   ],
   "loadError": [
-    "دریافت محتوا انجام نشد.",
-    "The site content could not be loaded."
+    "بارگذاری سایت با خطا روبه‌رو شد.",
+    "Could not load the site."
   ],
   "retry": [
     "تلاش دوباره",
@@ -236,8 +266,8 @@ export default {
     "Site menu"
   ],
   "empty": [
-    "محتوای این بخش هنوز منتشر نشده است.",
-    "Content has not been published for this section."
+    "این بخش فعلاً خالی است.",
+    "No entries yet."
   ],
   "noProjects": [
     "پروژه‌ای با این فیلتر پیدا نشد.",
